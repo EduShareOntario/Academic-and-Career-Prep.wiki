@@ -8,10 +8,10 @@ i.e. (web.config, app.config, settings.json etc.)
 
 1. Create a copy of the config file  in your local repository - call it (YourName)<name>.config
 1. Add your file (YourName)<name>.config to .gitignore - **you never want to check this file in**.
-1. Paste the correct values into this file - the sensitive values are stored in our _KeePass for Pleasant password server_. If you require the values for an application, contact one of the Georgian admins and they will get a copy of the values for you. 
+1. Paste the correct configuration values into this file - the sensitive values are stored in our _KeePass for Pleasant password server_. If you require the values for an application, contact one of the Georgian admins and they will get a copy of the values for you. 
 1. When testing - copy the contents of (YourName)<name>.config to <name>.config.
 1. Be sure to **undo the changes of the config file** when committing. 
-1. When we deploy, the contents of Web.Release.config are replaced with the values from the _KeePass for Pleasant password server_  - entry: **Portal\GeorgianServicesAddInWeb Web.config**
+
 
 ## Appmanifest.xml
 The appmanifest will have the client id and we don't want this in the repository.
