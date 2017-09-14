@@ -3,7 +3,8 @@
 If our goal is to share our code with other institutions we have to ensure that any sensitive information is not in our code repository. 
 
 
-## Configuration files(web.config, app.config, settings.json etc.)
+## Configuration files
+i.e. (web.config, app.config, settings.json etc.)
 
 1. Create a copy of the config file  in your local repository - call it (YourName)<name>.config
 1. Add your file (YourName)<name>.config to .gitignore - **you never want to check this file in**.
