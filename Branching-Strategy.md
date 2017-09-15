@@ -11,7 +11,7 @@ We will have 3 supporting branches to aid parallel development between team memb
 
 ## What does this mean to you?
 
-Any changes you want to have promoted will need to be done thru a pull request, developers won’t be able to push code to the master or stable branch.  For more information on creating a pull request click [[here]]|[[https://help.github.com/articles/creating-a-pull-request/]]
+Any changes you want to have promoted will need to be done thru a pull request, developers won’t be able to push code to the master or stable branch.  For more information on creating a pull request click [[here|[[https://help.github.com/articles/creating-a-pull-request/]]
 
 All code in the pull request will reviewed by at least 1 other developer so be ready to do some code review.
 
