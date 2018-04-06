@@ -63,3 +63,6 @@ Compress-Archive -Path * -DestinationPath AcademicApp.zip
 
 ## References
 https://docs.microsoft.com/en-us/azure/app-service/app-service-web-get-started-nodejs
+
+# Troubleshooting
+To view console.log go to `https://<application name>.scm.azurewebsites.net/api/logstream`
