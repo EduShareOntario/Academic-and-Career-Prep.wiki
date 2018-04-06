@@ -16,11 +16,14 @@
 13. If the deployment fails you can click on the item to see information (like full deployment logs)
 
 ## Modify deploy.cmd for node.js deployments
-To get node.js deploying and building I had to modify `deploy.cmd`.
-1. Open `https://<your application>.scm.azurewebsites.net`
-2. Go to Debug console > PowerShell
-3. Now navigate to `D:\home\site\deployments\tools` folder and open `deploy.cmd` for editing
-4. Locate this section of code:
+
+Better yet! Just make sure you have `gulp build` in the `postinstall` of `package.json`
+
+~~To get node.js deploying and building I had to modify `deploy.cmd`.~~
+1. ~~Open `https://<your application>.scm.azurewebsites.net`~~
+2. ~~Go to Debug console > PowerShell~~
+3. ~~Now navigate to `D:\home\site\deployments\tools` folder and open `deploy.cmd` for editing~~
+4. ~~Locate this section of code:~~
 ```
 :: 3. Install npm packages
 IF EXIST "%DEPLOYMENT_TARGET%\package.json" (
@@ -28,7 +31,7 @@ IF EXIST "%DEPLOYMENT_TARGET%\package.json" (
 :: ... <snip> ...
 )
 ```
-5. After that section add the following:
+5. ~~After that section add the following:~~
 ```
 :: 4. Build solution
 IF EXIST "%DEPLOYMENT_TARGET%\gulpfile.ts" (
@@ -38,7 +41,7 @@ IF EXIST "%DEPLOYMENT_TARGET%\gulpfile.ts" (
  popd
 )
 ```
-6. Save `deploy.cmd`
+6. ~~Save `deploy.cmd`~~
 
 ## References
 https://blog.github.com/2015-09-15-automating-code-deployment-with-github-and-azure/
