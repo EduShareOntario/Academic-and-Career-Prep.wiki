@@ -19,6 +19,9 @@
 
 Better yet! Just make sure you have `gulp build` in the `postinstall` of `package.json`
 
+For example:
+https://github.com/EduShareOntario/Academic-and-Career-Prep/blob/46e1d377e086fbbe53686391ee5b09cd03228ad7/package.json#L11
+
 ~~To get node.js deploying and building I had to modify `deploy.cmd`.~~
 1. ~~Open `https://<your application>.scm.azurewebsites.net`~~
 2. ~~Go to Debug console > PowerShell~~
