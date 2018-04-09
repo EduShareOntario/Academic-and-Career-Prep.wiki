@@ -20,7 +20,7 @@
 Better yet! Just make sure you have `gulp build` in the `postinstall` of `package.json`
 
 Something like this:
-```json
+```
 {
     // ...
     "scripts": {
