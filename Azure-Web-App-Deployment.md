@@ -19,32 +19,18 @@
 
 Better yet! Just make sure you have `gulp build` in the `postinstall` of `package.json`
 
-For example:
-https://github.com/EduShareOntario/Academic-and-Career-Prep/blob/46e1d377e086fbbe53686391ee5b09cd03228ad7/package.json#L11
-
-~~To get node.js deploying and building I had to modify `deploy.cmd`.~~
-1. ~~Open `https://<your application>.scm.azurewebsites.net`~~
-2. ~~Go to Debug console > PowerShell~~
-3. ~~Now navigate to `D:\home\site\deployments\tools` folder and open `deploy.cmd` for editing~~
-4. ~~Locate this section of code:~~
+Something like this:
+```json
+{
+    // ...
+    "scripts": {
+        // ...
+        "postinstall": "gulp installTypings && bower install && gulp build",
+        // ...
+    }
+    // ...
+}
 ```
-:: 3. Install npm packages
-IF EXIST "%DEPLOYMENT_TARGET%\package.json" (
-  pushd "%DEPLOYMENT_TARGET%"
-:: ... <snip> ...
-)
-```
-5. ~~After that section add the following:~~
-```
-:: 4. Build solution
-IF EXIST "%DEPLOYMENT_TARGET%\gulpfile.ts" (
- pushd "%DEPLOYMENT_TARGET%"
- call :ExecuteCmd !NPM_CMD! run build
- IF !ERRORLEVEL! NEQ 0 goto error
- popd
-)
-```
-6. ~~Save `deploy.cmd`~~
 
 ## References
 https://blog.github.com/2015-09-15-automating-code-deployment-with-github-and-azure/
