@@ -16,16 +16,43 @@
 13. If the deployment fails you can click on the item to see information (like full deployment logs)
 
 ## Deploy node.js from specific folder
-If you node.js site isn't in the root folder of the Git repository all you need to do is add a custom **Application setting** to your Azure app service for `DEPLOYMENT_SOURCE` with value of `D:\home\site\repository\<node.js app folder path>`
+> Let's say that you have one repo that contains two different ASP.NET projects (possibly in the same solution), which you want to deploy to different sites. You couldn't use a .deployment file here, as it can only point to one project.
+>
+> Instead, you can use App Settings to set the same values that are supported in the .deployment file. The steps are:
+>
+> * Go to the Configure tab for you site in the Azure portal
+> * Add an App Setting called `PROJECT`, and set its value to something like `WebProject/WebProject.csproj`
+> * Then in your other web site you can set `PROJECT` to point to a different `.csproj` file.
+>
+> _- [Customizing deployments](https://github.com/projectkudu/kudu/wiki/Customizing-deployments)_
 
-For example, this repository keeps the node.js site in \app folder, so
-`DEPLOYMENT_SOURCE` is set to `D:\home\site\repository\app`
+> ## Deploying a specific ASP.NET or ASP.NET Core project file
+>
+> You can specify the path to the project file, relative to the root of your repo. Note that this is not a path to the solution file (.sln), but to the project file (.csproj/.vbproj). The reason for this is that Kudu only builds the minimal dependency tree for this project, and avoids building unrelated projects in the solution that are not needed by the web project.
+>
+> Here is an example:
+> ```
+> [config]
+> project = WebProject/WebProject.csproj
+> ```
+> ## Deploying a specific folder for a Node, PHP, or ASP.NET site
+>
+> If the folder you want to deploy is not the root of the repository, you can specify which folder to deploy. e.g.
+> ```
+> [config]
+> project = MyWebRoot
+> ```
+> In case you have a solution/project file in your repository but you want it to be ignored and have your full repo deployed as a web site, you can use the following (e.g. Orchard use this):
+> ```
+> [config]
+> project = .
+> ```
+>
+> _- [Customizing deployments](https://github.com/projectkudu/kudu/wiki/Customizing-deployments)_
 
-What happens is Azure copies the entire Git repository to `D:\home\site\repository`, so you just need to let Azure know where in the `repository` folder your site is located.
+## Do gulp build after deployment
 
-## Modify deploy.cmd for node.js deployments
-
-Better yet! Just make sure you have `gulp build` in the `postinstall` of `package.json`
+Just make sure you have `gulp build` in the `postinstall` of `package.json`
 
 Something like this:
 ```
@@ -41,7 +68,9 @@ Something like this:
 ```
 
 ## References
-https://blog.github.com/2015-09-15-automating-code-deployment-with-github-and-azure/
+* https://blog.github.com/2015-09-15-automating-code-deployment-with-github-and-azure/
+* https://github.com/projectkudu/kudu/wiki/Custom-Deployment-Script
+* https://github.com/projectkudu/kudu/wiki/Customizing-deployments
 
 # Using ZipDeploy
 
