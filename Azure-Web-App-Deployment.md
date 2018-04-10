@@ -5,7 +5,7 @@
 2. Open the Web App Service which will host the application
 3. Under Deployment click **Deployment options**
 4. Now click **Choose Source** and select **GitHub**
-5. Now click **Authorization ** and click the **Authorize** button
+5. Now click **Authorization** and click the **Authorize** button
 6. A pop-up will appear for you to log into GitHub. **Log in and authorize Azure Management Portal** access to your GitHub repository.
 7. Now back in Azure click **OK**
 8. Select the organization
@@ -14,6 +14,14 @@
 11. With deployment option information filled out, click OK
 12. Now go back to Deployment options, you should see progress of the build
 13. If the deployment fails you can click on the item to see information (like full deployment logs)
+
+## Deploy node.js from specific folder
+If you node.js site isn't in the root folder of the Git repository all you need to do is add a custom **Application setting** to your Azure app service for `DEPLOYMENT_SOURCE` with value of `D:\home\site\repository\<node.js app folder path>`
+
+For example, this repository keeps the node.js site in \app folder, so
+`DEPLOYMENT_SOURCE` is set to `D:\home\site\repository\app`
+
+What happens is Azure copies the entire Git repository to `D:\home\site\repository`, so you just need to let Azure know where in the `repository` folder your site is located.
 
 ## Modify deploy.cmd for node.js deployments
 
