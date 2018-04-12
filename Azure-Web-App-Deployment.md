@@ -1,6 +1,9 @@
 # Using Automatic Deployment with Azure and GitHub
 
 ## Steps
+
+📓 Note: You should not setup automatic deployment on production app services, however it should be totally okay to do this on say a _staging deployment slot_. See also [Set up staging environments for web apps in Azure App Service](https://docs.microsoft.com/en-us/azure/app-service/web-sites-staged-publishing)!
+
 1. Open Azure portal (https://portal.azure.com)
 2. Open the Web App Service which will host the application
 3. Under Deployment click **Deployment options**
@@ -14,6 +17,10 @@
 11. With deployment option information filled out, click OK
 12. Now go back to Deployment options, you should see progress of the build
 13. If the deployment fails you can click on the item to see information (like full deployment logs)
+14. After successful deployment go test the site if you're using deployment slots:
+    1. Test the staging website
+    2. If everything looks good then [swap the slot](https://docs.microsoft.com/en-us/azure/app-service/web-sites-staged-publishing#swap-deployment-slots)
+    3. And finally update the [`stable` branch with latest version of `master`](https://github.com/EduShareOntario/Academic-and-Career-Prep/wiki/Branching-Strategy#stable-branch).
 
 ## Deploy node.js from specific folder
 > Let's say that you have one repo that contains two different ASP.NET projects (possibly in the same solution), which you want to deploy to different sites. You couldn't use a .deployment file here, as it can only point to one project.
@@ -79,7 +86,7 @@ Something like this:
 * node.js
 
 ## Steps
-1. Clone the `stable` branch to local computer
+1. Clone the `master` branch to local computer
 2. Open PowerShell
 3. `cd <local clone location>`
 3. Run command to put the application into a .zip folder
@@ -89,6 +96,7 @@ Compress-Archive -Path * -DestinationPath AcademicApp.zip
 4. Open a browser and navigate to `https://<app_name>.scm.azurewebsites.net/ZipDeploy`
 5. Drag-and-drop the .zip file onto the page
    > When deployment is in progress, an icon in the top right corner shows you the progress in percentage. The page also shows verbose messages for the operation below the explorer area. When it is finished, the last deployment message should say `Deployment successful`.
+6. After a successful deployment update the [`stable` branch with latest version of `master`](https://github.com/EduShareOntario/Academic-and-Career-Prep/wiki/Branching-Strategy#stable-branch).
 
 ## References
 https://docs.microsoft.com/en-us/azure/app-service/app-service-web-get-started-nodejs
